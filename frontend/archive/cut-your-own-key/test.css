@@ -1,0 +1,332 @@
+/* ---------- the test: three questions, one clock, and a key you cut yourself ---------- */
+.test {
+  background: var(--blue);
+  color: #fff;
+}
+.test-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px var(--gutter) 40px;
+}
+.your-key {
+  position: relative;
+  display: block;
+  width: calc(100% + var(--gutter));
+  height: calc(100svh - 136px);
+  min-height: 460px;
+  max-height: 900px;
+  margin-left: calc(var(--gutter) * -1);
+}
+.test-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 860px;
+}
+/* Room for the tallest view, so the bar and the key hold still between questions. */
+.test-view {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.test-bar + .test-view {
+  min-height: min(520px, 62svh);
+}
+.test-view [data-land]:focus {
+  outline: none;
+}
+.test :focus-visible {
+  outline-color: #fff;
+}
+.test-title {
+  margin: 0;
+  font-size: clamp(3.4rem, 9.2vw, 10rem);
+  line-height: 0.86;
+  font-weight: 780;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+}
+.test-lede {
+  margin: 28px 0 36px;
+  max-width: 44ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  line-height: 1.45;
+}
+.test-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.test-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(20px, 3.4vh, 36px);
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+}
+.test-bar p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin: 0;
+}
+.test-bar b {
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  line-height: 1;
+  font-weight: 780;
+  font-stretch: 82%;
+}
+.clock {
+  font-size: clamp(2.6rem, 4.6vw, 4.6rem);
+  line-height: 0.78;
+  font-weight: 800;
+  font-stretch: 75%;
+  transition: opacity 0.3s;
+}
+.clock.is-paused {
+  opacity: 0.55;
+}
+.clock.is-low {
+  padding: 0.14em 0.18em;
+  margin-block: -0.14em;
+  border-radius: 0.14em;
+  background: #fff;
+  color: #c93a2a;
+}
+
+.test-q {
+  margin: 0 0 clamp(20px, 3.6vh, 36px);
+  max-width: 26ch;
+  font-size: clamp(1.6rem, 3.1vw, 3rem);
+  line-height: 1.08;
+  font-weight: 700;
+  font-stretch: 86%;
+  letter-spacing: -0.02em;
+}
+.test-verdict {
+  margin: 0 0 22px;
+  font-size: clamp(1.6rem, 2.7vw, 2.6rem);
+  line-height: 1.05;
+  font-weight: 780;
+  font-stretch: 82%;
+}
+
+/* answer bubbles */
+.omr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+.omr-opt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 24px 11px 11px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 680;
+  text-align: left;
+  transition: background 0.25s, opacity 0.3s;
+}
+.omr-opt:not(:disabled):hover {
+  background: #d3ebf9;
+}
+.omr-opt.is-empty:disabled {
+  opacity: 0.45;
+}
+.omr-opt.is-wrong {
+  background: #fdeae7;
+}
+
+/* the series */
+.series {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 0 clamp(20px, 4vh, 40px);
+  font-size: clamp(2.5rem, 7.4vw, 7.4rem);
+  line-height: 0.9;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.03em;
+}
+.series .is-next {
+  min-width: 1.35em;
+  padding: 0.05em 0.12em 0.09em;
+  border-radius: 0.16em;
+  background: #fff;
+  color: var(--blue);
+  text-align: center;
+}
+
+/* the sentence */
+.sentence {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.9vw, 5rem);
+  line-height: 1.12;
+  font-weight: 760;
+  font-stretch: 78%;
+  letter-spacing: -0.02em;
+}
+.word {
+  display: inline-block;
+  padding: 0 0.08em;
+  margin-left: -0.08em;
+  border-radius: 0.14em;
+  transition: background 0.2s, color 0.2s;
+}
+button.word:not(:disabled):hover {
+  background: #fff;
+  color: var(--blue);
+}
+.word.is-found,
+.word.is-fixed {
+  background: #fff;
+  color: var(--blue);
+}
+.word.is-missed {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.07em;
+  opacity: 0.6;
+}
+
+/* the working, as a picture */
+.show {
+  width: 100%;
+  margin-bottom: 28px;
+}
+.show-text {
+  margin: 22px 0 0;
+  max-width: 54ch;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+}
+.show-rule {
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+}
+.job {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+}
+.job-dots {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(4px, 0.7vw, 10px);
+}
+.job-dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+.job-dots .is-a {
+  background: #fff;
+  border-color: #fff;
+}
+.job-dots .is-b {
+  background: var(--deep);
+  border-color: var(--deep);
+}
+.job-day {
+  min-width: 1.5em;
+  margin: 0;
+  font-size: clamp(3.4rem, 6.6vw, 6.4rem);
+  line-height: 0.8;
+  font-weight: 800;
+  font-stretch: 75%;
+}
+.job-day span {
+  display: block;
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 600;
+  font-stretch: 100%;
+}
+.swatch::before {
+  content: '';
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: #fff;
+}
+.swatch.is-b::before {
+  background: var(--deep);
+}
+.rects {
+  display: block;
+  width: 100%;
+  max-height: 30svh;
+  fill: rgba(255, 255, 255, 0.5);
+}
+.rects text {
+  font-size: 1.35px;
+  font-weight: 750;
+  fill: #fff;
+}
+.rects .is-next {
+  fill: #fff;
+}
+
+@media (max-width: 860px) {
+  .test-stage {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding-block: 84px 44px;
+  }
+  .your-key {
+    width: 100%;
+    height: 24svh;
+    min-height: 170px;
+    max-height: 300px;
+    margin: 0 0 14px;
+  }
+  .test-panel {
+    justify-content: flex-start;
+    max-width: none;
+  }
+  .test-bar + .test-view {
+    min-height: 0;
+  }
+  .test-bar p {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .test-bar span {
+    font-size: 15px;
+  }
+  .omr {
+    gap: 8px;
+  }
+  .omr-opt {
+    gap: 10px;
+    padding: 7px 12px 7px 7px;
+  }
+  .test-ctas .btn,
+  .test-view > .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* tablets held upright have height to spare: give it to the key */
+@media (min-width: 600px) and (max-width: 860px) and (min-height: 900px) {
+  .your-key {
+    height: 40svh;
+    max-height: 520px;
+  }
+}

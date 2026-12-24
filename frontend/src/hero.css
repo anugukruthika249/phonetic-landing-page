@@ -1,0 +1,143 @@
+/* ---------- hero: the headline is a wall, the "o" in "unlock" is the way through ---------- */
+.hero {
+  position: relative;
+  height: 560vh;
+  background: var(--sheet);
+}
+.hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The canvas draws the headline; this one is for screen readers and search. */
+.hero-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.hero-key {
+  position: absolute;
+  top: 14%;
+  right: var(--gutter);
+  width: 24vw;
+  height: 50%;
+}
+/* Lines up with the headline, which runs from gutter to gutter. */
+.hero-front,
+.hero-back {
+  max-width: none;
+}
+.hero-front {
+  position: absolute;
+  inset: auto 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+.hero-sub {
+  margin: 0;
+  max-width: 50ch;
+  font-size: clamp(1.02rem, 1.25vw, 1.2rem);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.hero-ctas {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+}
+.hero-back {
+  position: absolute;
+  inset: auto 0 0;
+  padding-bottom: 22vh;
+  pointer-events: none;
+}
+/* The sky deepens into the blue of the next section. */
+.hero-back::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 24vh;
+  background: linear-gradient(0deg, var(--blue) 4%, rgba(9, 118, 187, 0));
+}
+.hero-arrive {
+  margin: 0 0 14px;
+  max-width: 7em;
+  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+  line-height: 0.92;
+  font-weight: 780;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+}
+.hero-back .hero-sub {
+  color: var(--ink);
+}
+
+@media (max-aspect-ratio: 95/100) {
+  .hero {
+    height: 460vh;
+  }
+  .hero-front {
+    bottom: 22px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .hero-ctas {
+    flex-wrap: wrap;
+  }
+  .hero-ctas .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    height: 54px;
+    padding-inline: 18px 22px;
+    font-size: 16px;
+  }
+  .hero-key {
+    top: 22%;
+    width: 42vw;
+    height: 30%;
+  }
+}
+
+/* no pinned journey: reduced motion, or no WebGL */
+.hero.is-still,
+.hero.is-plain {
+  height: auto;
+}
+.hero.is-still .hero-stage,
+.hero.is-plain .hero-stage {
+  position: relative;
+}
+.is-plain .hero-title {
+  inset: 104px var(--gutter) auto;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  max-width: 6.6em;
+  font-size: clamp(3.1rem, 11vw, 10rem);
+  line-height: 0.88;
+  font-weight: 760;
+  font-stretch: 78%;
+  letter-spacing: -0.02em;
+}
+.hero-plain-mark {
+  position: absolute;
+  top: 16%;
+  right: calc(var(--gutter) + 2vw);
+  width: min(17vw, 200px);
+  height: auto;
+}

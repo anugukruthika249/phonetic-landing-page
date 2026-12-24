@@ -24,6 +24,9 @@ export default function Story() {
   const ib = useTransform(p, k, [0, narrow ? 4 : 10])
   const il = useTransform(p, k, [0, narrow ? 4 : 52])
   const rad = useTransform(p, k, [0, 28])
+  // Slide the photo with the frame so the founder stays centred inside it.
+  const imgX = useTransform(p, k, ['0%', narrow ? '0%' : '28%'])
+  const imgY = useTransform(p, k, ['0%', narrow ? '30%' : '9%'])
   const frame = useMotionTemplate`inset(${it}% ${ir}% ${ib}% ${il}% round ${rad}px)`
 
   return (
@@ -35,7 +38,7 @@ export default function Story() {
         </motion.div>
         <motion.div className="story-frame" style={{ clipPath: frame }}>
           <motion.div className="story-photo" style={{ clipPath: clip }}>
-            <motion.img src="/media/about.jpg" alt="Inside the Phonetic office in Hyderabad" style={{ scale: imgScale }} loading="lazy" />
+            <motion.img src="/media/about.jpg" alt="Inside the Phonetic office in Hyderabad" style={{ x: imgX, y: imgY, scale: imgScale }} loading="lazy" />
           </motion.div>
         </motion.div>
 

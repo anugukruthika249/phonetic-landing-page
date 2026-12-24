@@ -1,0 +1,212 @@
+/* ---------- the shortcut: one question, solved twice ---------- */
+.shortcut {
+  position: relative;
+  height: 640vh;
+  background: var(--blue);
+  color: #fff;
+}
+.shortcut-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+/* Paper lies over the copy, and lets clicks through to it. */
+.shortcut-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.shortcut :focus-visible {
+  outline-color: #fff;
+}
+.shortcut-title {
+  margin: 0;
+  font-size: clamp(2.8rem, 7.4vw, 8rem);
+  line-height: 0.88;
+  font-weight: 780;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+}
+
+.long,
+.short {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 104px var(--gutter) 40px;
+}
+.long {
+  justify-content: space-between;
+}
+.long .shortcut-title {
+  max-width: 4em;
+}
+.long-clock {
+  margin: 0 0 0 -0.04em;
+  font-size: min(27vw, 58svh);
+  line-height: 0.74;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.05em;
+  color: var(--cyan);
+}
+.shortcut:not(.is-plain) .long-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.short {
+  justify-content: space-between;
+  gap: 24px;
+}
+.short .shortcut-title {
+  font-size: clamp(2.2rem, 4.6vw, 5rem);
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.24em;
+  font-size: min(15vw, 40svh);
+  line-height: 0.95;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.line b {
+  display: inline-block;
+  padding: 0.02em 0.14em 0.06em;
+  border-radius: 0.14em;
+  background: #fff;
+  color: var(--blue);
+  font-weight: inherit;
+  letter-spacing: -0.01em;
+}
+.try {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  align-items: end;
+  gap: 24px clamp(28px, 4vw, 64px);
+}
+.try p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.45;
+}
+.days {
+  display: grid;
+  gap: 8px;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+}
+.days input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.days input:active {
+  cursor: grabbing;
+}
+.days input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #fff calc(var(--at) * 100%), rgba(255, 255, 255, 0.3) 0);
+}
+.days input::-moz-range-track {
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #fff calc(var(--at) * 100%), rgba(255, 255, 255, 0.3) 0);
+}
+.days input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
+  margin-top: -18px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  background: var(--deep);
+}
+.days input::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  background: var(--deep);
+}
+
+@media (max-aspect-ratio: 95/100) {
+  .shortcut {
+    height: 520vh;
+  }
+  .long,
+  .short {
+    padding-top: 92px;
+  }
+  .long {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+  .long .shortcut-title {
+    max-width: none;
+  }
+  .long-clock {
+    font-size: 30vw;
+  }
+  .short .shortcut-title {
+    font-size: clamp(2.6rem, 11vw, 5.4rem);
+    max-width: 6em;
+  }
+  .line {
+    font-size: min(22.5vw, 17svh);
+  }
+  .try {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* reduced motion, or no WebGL: both solutions, one after the other */
+.shortcut.is-plain,
+.is-plain .shortcut-stage {
+  position: relative;
+  height: auto;
+}
+.is-plain .long,
+.is-plain .short {
+  position: relative;
+  inset: auto;
+  gap: 32px;
+}
+.is-plain .long-text {
+  max-width: 680px;
+  padding: 32px 36px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+.is-plain .long-text p {
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+.is-plain .long-text ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+}
+.is-plain .short {
+  padding-bottom: 100px;
+}

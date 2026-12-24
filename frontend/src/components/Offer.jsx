@@ -2,14 +2,12 @@ import { useRef, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { Lines, LogoMark, Magnetic } from '../lib/motion'
 import { LINKS } from '../lib/data'
-import { useScore } from '../lib/score'
 
 const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 
 /** The last round: type your name and the letter writes itself to you. */
 export default function Offer() {
   const [name, setName] = useState('')
-  const { done, right } = useScore()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
   const letterY = useTransform(scrollYProgress, [0, 1], [180, 0])
@@ -60,11 +58,6 @@ export default function Offer() {
               You cleared aptitude, reasoning, verbal and the interview. You practised until the shortcuts were
               second nature and the timer stopped feeling like a threat.
             </p>
-            {done === 3 && (
-              <p className="letter-ps">
-                You also scored {right}/3 on this page. {right === 3 ? 'A strong start.' : 'We can work with that.'}
-              </p>
-            )}
             <p>We are pleased to tell you: you are ready.</p>
             <footer className="letter-foot">
               <span className="letter-sign">Team Phonetic</span>
